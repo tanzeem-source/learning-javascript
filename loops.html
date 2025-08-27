@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loops and Strings</title>
+</head>
+<body>
+  <script>
+    for(let i=0; i< 5; i++){
+      console.log("Tanzeem Alam");
+    }
+
+    let sum = 0;
+    for(let i=0; i<5; i++){
+      sum+=i;
+      }
+      console.log(`sum is: ${sum}`);
+      console.log("sum ="+ sum);
+      console.log("sum is", sum);
+
+      let i = 0;
+      while(i<=10){
+        console.log('hello');
+        i++;
+      }
+      
+      do{
+        console.log('hello world');
+        i++;
+      }while( i <=10);
+
+      let str = "Tanzeem Alam";
+
+
+      //helps to iterate over string and arrays
+      for(let i of str){
+        console.log("i=", i); 
+      }
+
+      let size = 0;
+      for(let i of str){
+        size++;
+      }
+      console.log("size of str is:", size);
+    
+      
+      //for in loop
+
+      let student={
+        name: "tanzeem",
+        age: 24,
+        cgpa: 7.2,
+        isPass: true,
+      };
+
+      for(let i in student){
+        console.log(i);
+      }  //returns the keys in dictionary
+
+      for(let key in student){
+        console.log("key=", key, "value=", student[key]);
+        //or
+        console.log(key, ":", student[key]);
+      }//returns both key and value
+
+      for(let i= 0; i<=100; i++){
+        if(i%2===0){
+          console.log(i);
+        }
+      }
+
+      for(let i=0; i<=100; i++){
+        if(i%2!==0){
+          console.log(i);
+         }
+      }
+
+      
+  </script>
+</body>
+</html>

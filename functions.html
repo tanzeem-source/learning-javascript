@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+   <title>Functions</title>
+  </head>
+
+  <body>
+    <script>
+
+      // function addTwoNumbers(num1, num2){
+      //   console.log(num1+num2);
+      // }
+
+      function addTwoNumbers(num1, num2){
+        let result = num1+num2;
+        return result;
+        console.log("This line won't get printed bcoz after return statement nothing inside the function gets executed");
+      }
+      addTwoNumbers(3,4); //output: 7
+      addTwoNumbers(3,"4"); //output: 34, js converts 3 into a string and concatenates
+      addTwoNumbers(3,"a"); //output: 3a
+
+      const result= addTwoNumbers(3,5);
+      console.log("Result", result); //output: Result undefined
+
+
+      function userLoggedInMessage(username){
+        return `${username} just logged in`
+      }
+
+      console.log(userLoggedInMessage("Tanzeem"));//output: Tanzeem just logged in
+      console.log(userLoggedInMessage()); //output: undefined, as we haven't passed the argument
+
+
+      function loginusermessage(username){
+        if(username===undefined){
+          console.log("Please enter a username");
+          return ;  //return statement will terminate the code here and won't go to the actual function's return statement
+        }
+        return `${username} just logged in`;
+      }
+      console.log(loginusermessage()); //output: Please enter a username
+
+
+      function function1(){
+        console.log('This is a function');
+        console.log(2+2);
+      }
+
+      function add(a,b){
+        console.log(a+b);
+      }
+
+      add(2,5);
+
+      function sum(x,y){
+        s = x+y;
+        return s;
+      }
+
+      let value= sum(5,9);
+      console.log(value);
+
+      //arrow functions
+
+      // const sum=(a,b)=>{
+      //   return a+b;
+      // }
+
+      // const arrowSum= (x,y)=>{
+      //   return x+y;
+      // }
+       
+      function countVowel(Str){
+  let count = 0; 
+  Str = Str.toLowerCase(); 
+  for(let i = 0; i < Str.length; i++){
+    if (Str[i] === 'a' || Str[i] === 'e' || Str[i] === 'i' || Str[i] === 'o' || Str[i] === 'u'){
+      count++;
+    }
+  }
+  return count;
+}
+
+console.log(countVowel("Tanzeem")); // 3
+console.log(countVowel("alam"));    // 2
+
+const countVow =(Str)=> {
+  let count = 0; 
+  Str = Str.toLowerCase(); 
+  for(let i = 0; i < Str.length; i++){
+    if (Str[i] === 'a' || Str[i] === 'e' || Str[i] === 'i' || Str[i] === 'o' || Str[i] === 'u'){
+      count++;
+    }
+  }
+  return count;
+
+}
+console.log(countVow("Tanzeem Alam"));
+
+//in javascript, functions can be passed as a variable and can be returned also
+
+let arr= [1,2,3,4,5];
+
+
+arr.forEach(function printVal(val){  //it takes every element from array and puts in place of val
+  console.log(`value is: ${val}`);  
+})
+
+arr.forEach(function square(val){
+  console.log(`value is: ${val**2}`);
+})
+
+let nums= [67,68,34];
+
+let newArr= nums.map((val)=>{
+  return val;
+});
+
+console.log(newArr);
+
+
+let newArr2= nums.filter((val)=>{
+  return val%2 === 0;
+})
+
+console.log(newArr2);
+
+//reduce method used when we have n number of inputs but only one output
+
+let arr1= [-2,2,10,4];
+
+const output=arr1.reduce((res,cur)=>{
+  return res+cur;
+})
+
+console.log(output);
+
+let largestNumber=Math.min(arr1);
+const largest= arr1.reduce((res, cur)=>{
+   if(cur>res){
+      largestNumber=cur;
+   }
+
+   return largestNumber;
+})
+
+console.log(largestNumber)
+
+
+arr2=[90,80,70,60,93,29,97];
+
+for(let i=0; i< arr2.length; i++){
+  if(arr2[i]>=90){
+    console.log(arr2[i]);
+  }
+}
+
+//or
+
+const toppers=arr2.filter((val)=>{
+    return val >90;
+  })
+
+console.log(toppers);
+
+let number= prompt("enter a number");
+
+let arr3=[];
+
+for(let i=1; i<=number; i++){
+  arr3[i-1]=i;
+}
+
+console.log(arr3);
+
+
+const factorial= arr3.reduce((res,cur)=>{
+   return res*cur;
+})
+
+console.log(factorial);
+
+
+function calculateCartPrice(...num1){
+  return num1;
+}
+console.log(calculateCartPrice(200,400,500)); //output: [200,400,500]
+
+
+function cartPrice(val1, val2,...num1){
+  return num1;
+}
+console.log(cartPrice(200,400,500,456,987,324)); //output: [500,456,987,324] bcoz 200 and 400 gets stored in val1 and val2 respectively
+
+//passing object to a function
+const user={
+  username: "Tanzeem",
+  price: 499
+}
+
+function handleObject(anyobject){
+  console.log(`Username is ${anyobject.username} and price is ${anyobject.price}`);
+}
+
+handleObject(user); //output: Username is Tanzeem and price is 499
+handleObject({
+  username: "sam",
+  price: 399
+})    //output: Username is sam and price is 399
+
+//passing array to a function
+const myNewArray= [200,400,100,600];
+
+function returnSecondValue(getArray){
+  return getArray[1];   //it will return second value of the array
+}
+console.log(returnSecondValue(myNewArray));  //output: 400
+console.log(returnSecondValue([100,200,300,400])) //output: 200
+    </script>
+  </body>
+</html>

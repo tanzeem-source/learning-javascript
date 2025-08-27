@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loops exercise</title>
+</head>
+<body>
+  <script>
+    //taking input from user, same as scanner in java
+//there is a gameNum, user have to guess the correct number,
+//we are taking input from user
+
+      
+let gameNum= 25;
+      let userNum= Number(prompt("Guess the Game number:"));
+       console.log(userNum);
+
+      while(userNum!= gameNum){
+       userNum= Number(prompt("incorrect, guess the number again"));  //prompt always returns string so to convert string into number we typecast it 
+       // Number(prompt(...))
+      }
+      console.log("congrats, you found the number");
+  </script>
+  </body>
+</html>

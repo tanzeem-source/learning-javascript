@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    //objects in js are similar to dictionary in python where we store key-value pairs
+
+     const mySym= Symbol("key1");
+
+    const jsUser ={
+      name : "Tanzeem",
+      age: 24,
+      "full name" : "Tanzeem Alam",
+      location: "kolkata",
+      isLoggedIn : false,
+      lastLoggedIn : ["monday","tuesday"],
+      [mySym] : "mykey1"
+  }
+  
+  console.log(jsUser.name);
+  console.log(jsUser.location);
+  console.log(jsUser["full name"]);
+  console.log(jsUser[mySym]);
+
+  jsUser.location = "west bengal";  // we can override a value 
+  console.log(jsUser.location);
+
+  //if we want that nobody can change the values so we can freeze values
+  Object.freeze(jsUser);
+
+  jsUser.age= 25;
+  console.log(jsUser.age);  //output is 24 as we can't change value after freezing
+
+  jsUser.greeting = function(){
+    console.log("hello js user");
+  }
+
+  console.log(jsUser.greeting);  //output: ƒ (){console.log("hello js user")}
+  console.log(jsUser.greeting());  //output: hello js user
+
+  jsUser.greetingTwo = function() {
+  console.log(`Hello js user, ${this.name}`);
+};
+
+console.log(jsUser.greetingTwo()); //output: Hello js user, Tanzeem
+console.log(jsUser.greetingTwo); // output:  ƒ () {console.log(`Hello js user, ${this.name}`);}
+  </script>
+</body>
+</html>

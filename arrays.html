@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let marks_students= [97,55,76,98,34];
+    let name_students= ["Tanzeem","Alam","tanzeem"];
+    let info= [86, "tanzeem", "kolkata"]; //this is also a way of writing array but not preferred
+
+    console.log(marks_students);
+    console.log(marks_students.length);
+    console.log(marks_students[0]);
+    console.log(marks_students[3]);
+
+    marks_students[0]= 11;  //arrays are mutable so values can be changed
+    console.log(marks_students[5]);  //output: undefined
+    console.log(marks_students);
+
+    for(let i=0; i< name_students.length; i++){
+      console.log(name_students[i]);
+    }
+
+    let sum = 0;
+    for(let i=0; i< marks_students.length; i++){
+      sum+=marks_students[i];
+    }
+
+    let avg = sum/marks_students.length;
+    console.log(avg);
+
+    let prices= [250, 645, 300, 900, 50];
+
+    for(let i=0; i< prices.length; i++){
+      prices[i]*= 0.9;
+    }
+
+    console.log(prices);
+
+    //Array methods Push(): add to end, pop(): delete from end and return, 
+    // toString(): converts array into string
+    //concat(): joins multiple arrays and returns the result
+    //unshift(): add to start
+    //shift(): delete from start and return
+    //slice(): returns a piece of array slice(start idx, end idx)
+    //splice(): change original array (add, remove, replace)
+
+    let fooditems = ["apple", "mango", "guava","litchi"];
+    fooditems.push("potato");
+    fooditems.push("tomato");
+    console.log(fooditems);
+
+    fooditems.pop();
+    console.log(fooditems);
+
+    console.log(fooditems.toString());
+
+    let marvelHeroes = ["ironman", "captain", "thor"];
+    let dcHeroes = ["batman","superman"];
+    let indianHeroes= ["shaktiman", "krish"]
+
+    let heroes = marvelHeroes.concat(dcHeroes, indianHeroes);
+    console.log(heroes);
+
+    console.log(marvelHeroes.shift());
+
+    console.log(heroes.slice(0,2));
+
+    let companies = ["Bloomberg", "Microsoft", "Uber", "Google", "IBM", "Netflix"];
+    companies.push("Amazon");
+    console.log(companies);
+    companies.shift();
+    console.log(companies);
+    companies.splice(1,1,"Ola");
+    console.log(companies);
+
+
+  </script>
+</body>
+</html>

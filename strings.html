@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strings</title>
+</head>
+<body>
+  <script>
+    let obj={
+      item: "pen",
+      price: 10,
+    }
+
+    let output= `The price of ${obj.item} is ${obj.price}`;
+    console.log(output);
+
+    let str= "Tanzeem\nAlam"  // \n creates newline
+    let str2= "Tanzeem\tAlam"  // \t creates space 
+    console.log(str);
+    console.log(str2);
+
+    let string = "Tanzeem Alam";
+    console.log(string.toUpperCase());
+    console.log(string.toLowerCase());
+    console.log(string.trim());
+    console.log(string);
+
+    console.log(string.slice(2,7));
+    console.log(string.concat(str2));
+     console.log(string.replace("a","b"));
+     console.log(string.replaceAll("a","b"));
+    console.log(string.charAt(5));
+
+    let name= prompt("enter your name");
+    let username="@"+name+"5";
+    console.log(`Your username is: ${username}`);
+  </script>
+</body>
+</html>

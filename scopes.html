@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    if(true){
+    let a = 10;
+    const b= 20;
+    var c= 30;
+    }
+
+    console.log(a); //output: error, as a is defined in local scope
+    console.log(b); //output: error, as b is defined in local scope
+    console.log(c);// output: 30 , c was defined in local scope still we can access it outside the scope
+    // that's why we don't use var in declaring a variable
+
+    var d =400;
+    if(true){
+      var d= 40;
+    }
+
+    console.log(d); //output: 40, d was first declared as a global scope but still its value got overrdden by a local scope 
+    //that's why we use let instead of var for declaring a variable
+    
+    function one(){
+      const username= "Tanzeem";
+      
+      function two(){
+        const website= "Youtube";
+        console.log(username); //this line won't give error as it can access the global scope, for function two() username is inside global scope but for function one() username is inside local scope
+      }
+     
+      console.log(website);  //this will give error, as website is defined inside a local scope
+      two();
+    }
+
+
+    if(true){
+      const username ="Tanzeem";
+      if(username==="Tanzeem"){
+        const website= " Youtube";
+        console.log(username+website); //output: Tanzeem Youtube
+      }
+      console.log(website);//will give error as website is defined inside local scope
+    }
+    console.log(username);  //will give error as website is defined inside local scope
+
+
+    
+  </script>
+</body>
+</html>

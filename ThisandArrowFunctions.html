@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    const user={
+      username: "Tanzeem",
+      price: 999,
+
+      welcomeMessage: function(){
+        console.log(`${this.username}, welcome to website`);
+        console.log(this);// shows the current context
+      }
+    }
+
+    user.welcomeMessage(); //output: Tanzeem, welcome to website
+    user.username="Sam"; //here we have changed the context, this refers to the current context
+    user.welcomeMessage(); //output: Sam, welcome to website
+    console.log(this);
+
+    function chai(){
+      let username= "Tanzeem";
+      console.log(this.username);
+    }
+    chai();  //output: undefined
+
+    //Arrow Function
+    const coffee=() =>{
+      let username= "Tanzeem";
+       console.log(this.username);//output: undefined
+      console.log(this); //output: {} an empty object
+    }
+    coffee();
+
+
+    const addTwo = (num1, num2)=>{   //when we put {} then we have to add return statement
+      return num1+num2;
+    }
+    console.log(addTwo(3,5)); //output: 8
+
+    //implicit return
+    const sumTwo = (num1, num2) => (num1+num2);  //when we put () then we don't need to add return statement, it is used extensively in reactJs
+    console.log(sumTwo(3,4)); //output: 7
+
+     const numTwo=(num1, num2) => ({username: "Tanzeem"}) //it returns an object 
+     console.log(numTwo(10,50));
+
+     //Immediately Invoked Function Expression (IIFE)
+     //used when we want a function to execute immediately, like when we have a file which has just a database connection then we want function to execute immediately then we can use IIFE
+     //we use IFFE to remove the pollution caused by global scope
+
+     (function immediateFunction(){
+      console.log(`DB CONNECTED`);
+     })();  //syntax is ()(), first () is for function definition, second () is for function calling
+           //must use ; after writing IIFE function ()();
+
+     ( ()=>{
+      console.log(`DB CONNECTED TWO`)
+     })();  //output: DB CONNECTED TWO
+
+     ( (name)=>{
+      console.log(`DB CONNECTED THREE ${name}`)
+     })("Tanzeem"); //output: DB CONNECTED THREE Tanzeem
+  </script>
+</body>
+</html>

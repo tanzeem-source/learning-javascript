@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    //or we can also write const tinderUser = {};  both are empty objects
+    //only difference is it is not singleton object 
+
+    const tinderUser = new Object(); //singleton object 
+    tinderUser.id = "123abc";
+    tinderUser.name= "sam";
+    tinderUser.isLoggedIn= false;
+    
+    console.log(tinderUser);
+    
+    //object inside onject called object nesting
+    const regularUser ={
+      email: "some@gmail.com",
+      fullname: {
+        userfullname: {
+          firstname: "Tanzeem",
+          lastname: "alam"
+        }
+      }
+    }
+
+    console.log(regularUser.fullname);
+    console.log(regularUser.fullname.userfullname);
+    console.log(regularUser.fullname.userfullname.firstname);
+
+
+    const obj1= {1: "a", 2: "b"};
+    const obj2= {3: "a", 4: "b"};
+    const obj4= {5: "a", 6: "b"};
+
+    //combines multiple objects together in a single object
+    const obj3= Object.assign({},obj1, obj2, obj4);
+    console.log(obj3);
+
+    const obj5= {...obj1, ...obj2};  //alternative and most used way to combine
+    console.log(obj5);
+
+    console.log(tinderUser);
+    console.log(Object.keys(tinderUser));
+    console.log(Object.values(tinderUser));
+    console.log(Object.entries(tinderUser));
+
+    const course = {
+      coursename: "js in hindi",
+      price: "999",
+      courseInstructor: "Hitesh"
+    }
+
+    //console.log(course.courseInstructor)
+
+    //destructuring
+    const {courseInstructor: instructor} = course;
+    //console.log(courseInstructor);
+    console.log(instructor);
+
+  </script>
+</body>
+</html>
