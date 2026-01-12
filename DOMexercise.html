@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>.box{
+    height: 100px;
+    width: 100px;
+    background-color: blue;
+    border-color: black;
+    border-width: 2px;
+    margin:4px;
+    text-align: center;
+  }
+  </style>
+</head>
+<body>
+  <h2>Hello Javascript</h2>
+
+  <div class="box">first div</div>
+  <div class="box">second div</div>
+  <div class="box">third div</div>
+  <script>
+    //Q. create a H2 heading element with text - "hello javascript". append "from anpa college students" to this text using JS 
+
+   let h2= document.querySelector("h2"); //access first
+
+   h2.innerText = h2.innerText + " from Apna College students";
+   //change the value
+
+   console.dir(h2.innerText);
+
+    //Q. create 3 divs with common class name - "box". Access them and add some unique text to each of them.
+
+   let divs= document.querySelectorAll(".box");
+
+   
+   for(let i=0; i<=2; i++){
+    divs[i].innerText= "new unique value "+i;
+   }
+
+   console.dir(divs);
+
+
+  </script>
+</body>
+</html>

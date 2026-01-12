@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <p id="fact"></p>
+  <button id="btn"></button>
+  <script>
+    //The Fetch API provides an interface for fetching (sending/receiving) resources.
+    //It uses Request and Response objects to handle the process.
+    //The fetch() method is used to fetch a resource(data) from the network
+
+    //let promise = fetch(url, [options]);
+
+    const URL = "https://hub.juheapi.com/aqi/v1/ip?apikey=434306d581f376e3aa290e7c7df966fc&ip=8.8.8.8";
+    const factPara= document.querySelector("#fact");
+    const btn= document.querySelector("#btn");
+
+    
+
+  const getFacts= async()=>{
+    console.log("Fetching Data....");
+    let response = await fetch(URL);
+    console.log(response); //JSON format
+    let data= await response.json(); //converting to JS object
+    console.log(data);  //usable data 
+    factPara.innerText= data[0].text;
+    }
+
+    btn.addEventListener("click", getFacts);
+  </script>
+</body>
+</html>

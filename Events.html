@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    /* div{
+      height:100px;
+      width:100px;
+      background-color: blue;
+      color:white;
+      border:1px solid black;
+
+    } */
+  </style>
+</head>
+<body>
+  <button onclick="console.log('button was clicked'); alert('hello!')">click me</button>
+  <button ondblclick="console.log('double clicked successfully')">click me two times</button>
+  <div onmouseover="console.log('you are inside div')">this is a box</div>
+
+  <button id="btn1">click me</button> 
+  <button id="btn2">learning event object</button>
+  <button id="btn3">learning event listners</button>
+
+  <button id="mode">change mode</button>
+  <script>
+  //the change in the state of an object is known as an Event.
+  //Events are fired to notify code of "interesting changes" that may effect code execution
+
+  //node.event=()=>{ //handle here }
+
+   let btn1= document.querySelector("#btn1");
+  
+   btn1.onclick =() => {
+    console.log("btn1 was clicked");
+    let a=25;
+    a++;
+    console.log(a);
+   }
+
+
+   //Event objects
+
+   let div= document.querySelector("div");
+   div.onmouseover=(e) =>{
+      console.log("you are inside div");
+      console.log(e);
+      console.log(e.type);
+      console.log(e.target);
+   }
+
+   btn2.onclick=(e) =>{
+    console.log(e);
+    console.log(e.type);
+    console.log(e.target);
+   }
+
+
+   //Event listners
+
+   //node.addEventListner(event,callback)
+  
+  
+
+   btn3.addEventListener("click", (e)=> {
+    console.log("button 3 was clicked");
+    console.log(e);
+    console.log(e.type);
+   });
+
+    btn3.addEventListener("click", ()=>{
+    console.log("button 3 was clicked- handler 1");
+   })
+
+   btn3.addEventListener("click", ()=>{
+    console.log("button 3 was clicked- handler 2");
+   })
+
+    //node.removeEventListner(event,callback)
+
+    const handler3= ()=>{
+    console.log("button 3 was clicked- handler 3");
+   };
+
+   btn3.addEventListener("click", handler3);
+
+   btn3.addEventListener("click", ()=>{
+    console.log("button 3 was clicked- handler 4");
+   })
+
+
+   btn3.removeEventListener("click", handler3);
+
+   //Q. Create a toggle button that changes the screen to dark mode when clicked and light mode when clicked again
+
+   let modeBtn= document.querySelector("#mode");
+   
+   let currentMode= "light";
+
+   modeBtn.addEventListener("click", ()=>{
+    if(currentMode==="light"){
+      currentMode= "dark";
+      document.querySelector("body").style.backgroundColor="black";
+    }else{
+      currentMode= "light";
+      document.querySelector("body").style.backgroundColor="white";
+    }
+    console.log(currentMode);
+   })
+
+  </script>
+</body>
+</html>

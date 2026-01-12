@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="box" name="JSdiv">This is a div
+    <ul>
+      List
+      <li>item1</li>
+      <li>item2</li>
+      <li>item3</li>
+    </ul>
+  </div>
+  <p class="para">This is a paragraph</p>
+  <script>
+    //In DOMmanipulation 1 and 2 we have studies how to access and make changes
+    //In DOMmanipulation 3 we will learn how to create new elements and add elements using javascript
+
+    let newBtn= document.createElement("button");
+    //here button is created but we can't see it in web page
+    newBtn.innerText= "click me";
+    console.log(newBtn); 
+
+    let div=document.querySelector("div"); //we have appended the created element just inside div at the end part of the div so the button gets added here
+    div.append(newBtn);
+
+    let newBtn2= document.createElement("button");
+    newBtn2.innerText= "download"; //another button created
+    console.log(newBtn2);
+
+    let div2=document.querySelector("div");
+    div2.prepend(newBtn2); //this will add the button to the start of the div
+
+   //div.before(newBtn)  is used to add the element before an element
+   //div.after(newBtn) is used to add the element after an element
+
+   let newHeading= document.createElement("h1");
+   newHeading.innerHTML="<i>I am new</i>";
+   document.querySelector("body").prepend(newHeading);
+
+
+   let para=document.querySelector("p");
+   para.remove();  //this will remove or delete an element
+  </script>
+</body>
+</html>

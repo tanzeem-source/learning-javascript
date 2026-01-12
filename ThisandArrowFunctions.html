@@ -53,7 +53,7 @@
      //used when we want a function to execute immediately, like when we have a file which has just a database connection then we want function to execute immediately then we can use IIFE
      //we use IFFE to remove the pollution caused by global scope
 
-     (function immediateFunction(){
+     (function immediateFunction(){  //named IIFE
       console.log(`DB CONNECTED`);
      })();  //syntax is ()(), first () is for function definition, second () is for function calling
            //must use ; after writing IIFE function ()();

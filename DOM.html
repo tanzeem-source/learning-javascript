@@ -10,8 +10,17 @@
     console.log(window);
     console.log("hello");
     window.console.log("hello2");  //window is a global object, js already knows about this, console is also a function of this window object
+    //the window object represents an open window in the browser. It is browser's object automatically created by the browser. it is a global object with a lot of properties and methods.
+
+    //what is DOM?  
+    //when a web page is loaded, the browser creates a Document Object Model(DOM) of the page.
+    //all the HTML code that we write can be accessed inside javascript, all the HTML code gets inside the javascript and gets converted into an object by the name of DOCUMENT. and the DOCUMENT is already present inside the window object.
    
     //uses of DOM: if we want to make any dynamic changes (e.g changing of background colour by user), can be done using DOM concept,  DOM connects JavaScript with HTML, allowing us to make web pages interactive and dynamic.
+
+    console.dir(document.body);
+    console.log(document.body); //accessing HTML through Javascript
+    console.dir(document.body.childNodes);
   </script>
 </body>
 </html>

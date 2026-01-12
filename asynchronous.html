@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    //asynchronous means the code does not executes in the exact order in which it is written.
+    console.log("one");
+    console.log("two");
+
+    setInterval(()=>{
+      console.log("hello");
+    },4000); //timeout of 4s= 4000ms, this will execute after 4 seconds
+
+    console.log("three");
+    console.log("four");
+
+    
+  </script>
+</body>
+</html>

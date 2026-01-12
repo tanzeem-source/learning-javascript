@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .content{
+      color:red;
+    }
+    .newClass{
+      background-color: green;
+    }
+  </style>
+</head>
+<body>
+  <p class="content">I am a paragraph</p>
+  <script>
+    //Q. create a new button element. Give it a text "click me", background color red, and text color white
+
+    let newBtn=document.createElement("button");
+    newBtn.innerText="click me";
+    newBtn.style.backgroundColor="red";
+    newBtn.style.color="white";
+
+    document.querySelector("body").prepend(newBtn);
+
+
+    //Q. create a <p> tag in html, give it a class and some styling.Now create a new class in CSS and try to append this class to the <p> element.
+
+    let para=document.querySelector("p");
+
+    para.getAttribute("class");
+    //para.setAttribute("class","newClass");  //this overwrites the class with newClass, now all properties of newClass will get apply here, old properties of class will not retain 
+
+    //in order to apply both the properties of class and newClass we will use classList
+
+    para.classList.add("newClass"); //it will add the properties of newClass without removing the properties of the class
+
+    //para.classList.removeClass()  used to remove classList 
+      
+  </script>
+</body>
+</html>

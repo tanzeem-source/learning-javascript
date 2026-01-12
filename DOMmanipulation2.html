@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+    #box{
+      height:100px;
+      width:100px;
+      color:white;
+      background-color: blue;
+      border-radius: 2px;
+      border-color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="box" name="JSdiv" style="background-color: red;">this is a div </div>
+  <p class="para">this is a simple line</p>
+
+
+  <script>
+ 
+  let div= document.querySelector("div");
+  console.log(div);
+  div.style.backgroundColor="green";
+  div.style.fontSize="30px";
+  div.innerText="hello";   //all these changes are dynamic, done by JS without changing HTML or CSS
+
+  let id=div.getAttribute("id");
+  console.log(id);
+
+  let name=div.getAttribute("name");
+  console.log(name);
+
+  let para=document.querySelector("p");
+  console.log(para.getAttribute("class"));
+
+  console.log(para.setAttribute("class","newClass"));
+
+  </script>
+</body>
+</html>
